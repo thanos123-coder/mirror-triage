@@ -1,0 +1,34 @@
+{
+  "name": "Mirror Triage",
+  "slug": "mirror-triage",
+  "job": "Reconstruct conflicting edits, moves and removals from three independent directory manifests.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A file curator renamed a folder on one copy while another editor revised the old document. A path-only comparison suggests deleting the revision.",
+  "tables": {
+    "base": "path is an original relative name and hash is a content identifier.",
+    "left": "path and hash describe one edited tree.",
+    "right": "path and hash describe the other edited tree."
+  },
+  "method": "Index paths and digest multiplicities in all trees. Infer a move only when a missing path has a unique unambiguous new counterpart. Compare each side with the base for deletion, edit, move or unchanged content. Classify conflicts and separately reconcile new paths.",
+  "handoff": "Review proposed actions with original paths and hashes retained as a reversal reference. Check contested destinations and try a confirmed rename before acting.",
+  "limits": "Manifests provide no file bytes. Ambiguous copies and simultaneous rename plus edits require inspection. This application does not modify or restore files.",
+  "checks": "Move versus edit preserves both facts. Repeated digests must not imply a certain rename. A same-name addition with different content conflicts.",
+  "pilot": "Compare move recognition and overlooked edits against a manually labeled copy of a folder.",
+  "review": {
+    "change": "Added a preflight table for noncanonical path spellings in the base and both edited manifests.",
+    "guide": "Check pathReview before acting on the merge. Correct suspicious separators and parent segments in the source exports, then compare again. Original path text is retained.",
+    "test": "Paths with repeated separators, dot segments, parent traversal and a Windows drive name trigger four review rows. A canonical relative name is left alone.",
+    "limit": "The review is lexical. It cannot resolve symbolic links, volume-specific naming rules or the actual location of any file. The three manifests share a 150,000-segment limit."
+  },
+  "upgrade": {
+    "table": "portability",
+    "title": "Check names before combining both sides",
+    "guide": "Identify spellings that could share a name on another system. A file and directory warning gives one descendant to investigate. No rows means the tested spellings are distinct.",
+    "example": "If one side moves readme to manual while the other adds manual/start, the file would obstruct the new directory.",
+    "change": "Added a combined-tree path review for Unicode, case and file-versus-directory collisions.",
+    "limit": "Paths use forward slashes and NFC lowercase comparison. Filesystem rules vary and some proposed deletions can resolve a warning."
+  },
+  "tip": "Check the inspection reason before combining a move and an edit. A digest shared by several files cannot identify the intended destination by itself."
+}

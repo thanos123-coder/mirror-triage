@@ -1,0 +1,67 @@
+{
+  "title": "The rename destination is occupied",
+  "note": "Add an unrelated manual file on the right. It collides with the left rename, changing the readme decision to inspect and creating a destination conflict.",
+  "input": {
+    "base": [
+      {
+        "path": "readme",
+        "hash": "v1"
+      },
+      {
+        "path": "logo",
+        "hash": "red"
+      }
+    ],
+    "left": [
+      {
+        "path": "manual",
+        "hash": "v1"
+      },
+      {
+        "path": "logo",
+        "hash": "blue"
+      }
+    ],
+    "right": [
+      {
+        "path": "readme",
+        "hash": "v2"
+      },
+      {
+        "path": "logo",
+        "hash": "red"
+      },
+      {
+        "path": "manual",
+        "hash": "other"
+      }
+    ]
+  },
+  "table": "review",
+  "expected": [
+    {
+      "path": "readme",
+      "hash": "v1",
+      "left": "move",
+      "leftPath": "manual",
+      "leftHash": "v1",
+      "right": "edit",
+      "rightPath": "readme",
+      "rightHash": "v2",
+      "action": "inspect",
+      "reason": "left destination occupied on right"
+    },
+    {
+      "path": "logo",
+      "hash": "red",
+      "left": "edit",
+      "leftPath": "logo",
+      "leftHash": "blue",
+      "right": "unchanged",
+      "rightPath": "logo",
+      "rightHash": "red",
+      "action": "review left",
+      "reason": ""
+    }
+  ]
+}

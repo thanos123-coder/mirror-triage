@@ -1,0 +1,32 @@
+{
+  "base": [
+    {
+      "path": "readme",
+      "hash": "v1"
+    },
+    {
+      "path": "logo",
+      "hash": "red"
+    }
+  ],
+  "left": [
+    {
+      "path": "manual",
+      "hash": "v1"
+    },
+    {
+      "path": "logo",
+      "hash": "blue"
+    }
+  ],
+  "right": [
+    {
+      "path": "readme",
+      "hash": "v2"
+    },
+    {
+      "path": "logo",
+      "hash": "red"
+    }
+  ]
+}
